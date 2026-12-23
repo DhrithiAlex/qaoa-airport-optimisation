@@ -1,4 +1,3 @@
-import networkx as nx
 # ─────────────────────────────────────────────────────────────
 # 1.  AIRPORT DATA  (realistic subset — 12 major global hubs)
 # ─────────────────────────────────────────────────────────────
@@ -38,7 +37,12 @@ for (i,j),w in list(ROUTES.items()):
     ROUTES[(j,i)] = w
 
 K_HUBS = 4          # Select this many optimal hubs
-LAMBDA  = 2.5       # Cardinality constraint penalty weight
+# Conservative cardinality penalty: greater than every possible one-bit
+# increase in the unpenalized reward.
+LAMBDA = 1 + max(
+    .8*(1-AIRPORTS[i]["otd"]) + .5*AIRPORTS[i]["pax_M"]/max(a["pax_M"] for a in AIRPORTS.values())
+    + sum(w for (u,v),w in ROUTES.items() if u==i)
+    for i in AIRPORTS)
 
 
 # ─────────────────────────────────────────────────────────────
@@ -46,6 +50,7 @@ LAMBDA  = 2.5       # Cardinality constraint penalty weight
 # ─────────────────────────────────────────────────────────────
 
 def build_graph():
+    import networkx as nx
     G = nx.Graph()
     for i, info in AIRPORTS.items():
         G.add_node(i, **info)
@@ -53,4 +58,4 @@ def build_graph():
         if i < j:
             G.add_edge(i, j, weight=w)
     return G
-  G = build_graph()
+

@@ -1,0 +1,97 @@
+{
+  "airports": 12,
+  "k": 4,
+  "penalty": 6.951076923076924,
+  "exact": {
+    "subset": [
+      0,
+      3,
+      5,
+      7
+    ],
+    "cost": -7.583846153846139
+  },
+  "greedy": {
+    "subset": [
+      0,
+      3,
+      5,
+      7
+    ],
+    "cost": -7.583846153846139
+  },
+  "qaoa": [
+    {
+      "p": 1,
+      "seed": 42,
+      "shots": 4096,
+      "expected_cost": 8.21448452195096,
+      "feasible_probability": 0.25676561258527786,
+      "feasible_shots": 1063,
+      "best_subset": [
+        2,
+        6,
+        8,
+        11
+      ],
+      "best_cost": -7.210692307692298,
+      "parameters": [
+        0.011126005060713975,
+        2.7402983663380946
+      ],
+      "optimizer_success": false,
+      "evaluations": 300,
+      "best_feasible_gap": 0.3731538461538406
+    },
+    {
+      "p": 2,
+      "seed": 42,
+      "shots": 4096,
+      "expected_cost": 3.537724983331642,
+      "feasible_probability": 0.32555120240070357,
+      "feasible_shots": 1289,
+      "best_subset": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "best_cost": -7.583846153846139,
+      "parameters": [
+        0.004346180244288668,
+        0.010849000343587338,
+        3.375281116214099,
+        2.7218423109069767
+      ],
+      "optimizer_success": false,
+      "evaluations": 300,
+      "best_feasible_gap": 0.0
+    },
+    {
+      "p": 3,
+      "seed": 42,
+      "shots": 4096,
+      "expected_cost": 3.978620212369413,
+      "feasible_probability": 0.3114346720131629,
+      "feasible_shots": 1298,
+      "best_subset": [
+        0,
+        3,
+        5,
+        7
+      ],
+      "best_cost": -7.583846153846139,
+      "parameters": [
+        0.008468500656214687,
+        0.004272601380255547,
+        0.010360834896401657,
+        2.0072346823907816,
+        0.26331001850408875,
+        2.664083742701663
+      ],
+      "optimizer_success": false,
+      "evaluations": 300,
+      "best_feasible_gap": 0.0
+    }
+  ]
+}
