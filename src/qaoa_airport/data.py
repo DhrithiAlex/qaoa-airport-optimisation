@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-# 1.  AIRPORT DATA  (realistic subset — 12 major global hubs)
+# 1.  AIRPORT DATA  (illustrative fixtures — 12 named hubs, not measured airport data)
 # ─────────────────────────────────────────────────────────────
 
 AIRPORTS = {
@@ -18,7 +18,7 @@ AIRPORTS = {
 }
 N_AIRPORTS = len(AIRPORTS)
 
-# Route connectivity matrix — normalised bidirectional traffic weight
+# Route connectivity matrix — hypothetical bidirectional traffic weight
 ROUTES = {
     (0,3):0.92,(0,5):0.88,(0,7):0.85,(0,2):0.70,(0,6):0.65,
     (1,10):0.80,(1,2):0.75,(1,6):0.72,(1,8):0.70,(1,11):0.68,

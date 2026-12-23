@@ -1,0 +1,4 @@
+# Constrained QUBO and QAOA
+The fixed illustrative graph uses C(x)=−reward(x)+λ(Σxᵢ−k)² with k=4. The reward prioritizes intervention opportunities (including a delay-related term); it is not a measured operational-performance improvement. Starting from a uniform superposition, layers apply exp(−iγC) and ∏exp(−iβXᵢ). Classical optimization minimizes the full penalized expectation. Only feasible samples are compared to exhaustive and greedy selection; infeasible mass is reported separately. Plot cumulative unconditional probability over feasible costs; its endpoint is the total feasible probability, not necessarily one.
+
+Tests compare all feasible QUBO energies to exhaustive search, check normalization, and ensure sampled feasible solutions cannot outperform the exact optimum. The small instance admits a straightforward classical exact solution; no speedup is claimed. See Farhi, Goldstone and Gutmann, [arXiv:1411.4028](https://arxiv.org/abs/1411.4028).
