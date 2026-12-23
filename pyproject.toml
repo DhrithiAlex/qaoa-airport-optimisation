@@ -8,13 +8,13 @@ license = {text = "MIT"}
 authors = [{name = "Dhrithi Maria"}]
 
 dependencies = [
-    "qiskit>=1.0",
-    "qiskit-aer>=0.14",
-    "networkx>=3.0",
     "numpy>=1.21",
     "matplotlib>=3.5",
     "scipy>=1.7",
 ]
 
 [project.scripts]
-qaoa-airport = "scripts.run_optimization:main"
+qaoa-airport = "qaoa_airport.main:main"
+
+[project.optional-dependencies]
+qiskit = ["qiskit>=1.0", "qiskit-aer>=0.14", "networkx>=3.0"]

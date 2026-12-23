@@ -1,32 +1,36 @@
 import numpy as np
 from .data import AIRPORTS, ROUTES, K_HUBS, LAMBDA
 
+def linear_rewards():
+    pmax=max(a["pax_M"] for a in AIRPORTS.values())
+    return np.array([.8*(1-a["otd"])+.5*a["pax_M"]/pmax for a in AIRPORTS.values()])
+
+def reward(x):
+    x=np.asarray(x)
+    return float(linear_rewards()@x+sum(w*x[i]*x[j] for (i,j),w in ROUTES.items() if i<j))
+
 def build_qubo():
-    N = len(AIRPORTS)
-    Q = np.zeros((N, N))
-    pax_max = max(a["pax_M"] for a in AIRPORTS.values())
-    for i in range(N):
-        d_i = -(1.0 - AIRPORTS[i]["otd"])*0.8
-        p_i = AIRPORTS[i]["pax_M"]/pax_max * 0.5
-        Q[i,i] = d_i - p_i + LAMBDA*(1 - 2*K_HUBS)
+    # C(x)=-reward(x)+lambda*(sum(x)-k)^2=x^T Q x+constant.
+    # Symmetric Q: off-diagonal entries contribute twice.
+    n=len(AIRPORTS);Q=np.full((n,n),LAMBDA)
+    np.fill_diagonal(Q,-linear_rewards()+LAMBDA*(1-2*K_HUBS))
     for (i,j),w in ROUTES.items():
-        if i < j:
-            Q[i,j] += -w + 2*LAMBDA
-            Q[j,i] = Q[i,j]
+        if i<j:Q[i,j]-=w/2;Q[j,i]-=w/2
     return Q
 
-def qubo_to_ising(Q):
-    n = Q.shape[0]
-    J = np.zeros((n,n))
-    h = np.zeros(n)
-    offset = 0.0
-    for i in range(n):
-        for j in range(i+1, n):
-            J[i,j] = Q[i,j] / 4.0
-    for i in range(n):
-        h[i] = -Q[i,i]/2.0 - sum(Q[i,j]/4.0 for j in range(n) if j!=i)
-        offset += Q[i,i]/2.0
-    for i in range(n):
-        for j in range(i+1,n):
-            offset += Q[i,j]/4.0
-    return J, h, offset
+Q_MAT=build_qubo()
+CONSTANT=LAMBDA*K_HUBS**2
+
+def cost(x):
+    x=np.asarray(x,dtype=float)
+    return float(x@Q_MAT@x+CONSTANT)
+
+def qubo_to_ising(Q,constant=CONSTANT):
+    # x=(1-z)/2, z=+1 for bit 0, -1 for bit 1.
+    Q=np.asarray(Q,dtype=float)
+    if Q.ndim!=2 or Q.shape[0]!=Q.shape[1] or not np.allclose(Q,Q.T):
+        raise ValueError("Q must be symmetric and square")
+    n=Q.shape[0];J=np.triu(Q/2,1)
+    h=-Q.sum(axis=1)/2
+    offset=float(constant+np.trace(Q)/2+np.triu(Q,1).sum()/2)
+    return J,h,offset
