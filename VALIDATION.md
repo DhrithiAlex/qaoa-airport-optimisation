@@ -11,3 +11,7 @@ python -m unittest discover -s tests -v
 ```
 
 Validation is conditional on the mathematical model and test set; not hardware validation or independent peer review. Historical outputs from the old version are superseded.
+
+## GitHub Actions backend verification
+
+The complete second test run passed **4/4 tests, with no skips**, including Qiskit Statevector versus the NumPy QAOA implementation for the tested p=1 parameters (probability-vector absolute tolerance 1e-10), following a three-test core run with one optional skip. The runner installed Qiskit 2.6.3. [CI evidence](https://github.com/DhrithiAlex/qaoa-airport-optimisation/actions/runs/51354714302) (tested commit `a741717107e525ed0af76017aa30c2a88a5b3a97`). This validates the tested circuit/probability convention; it does not demonstrate quantum advantage, optimization convergence, or performance on an actual airport network.
